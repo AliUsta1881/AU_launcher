@@ -79,10 +79,13 @@ let rulesMtime = 0;
 function reloadRules() {
     if (!config.dataDir) return;
     const file = path.join(config.dataDir, 'rules.json');
+    let fd;
     try {
-        const stat = fs.statSync(file);
+        // stat ve okuma aynı dosya tanıtıcısından: arada dosya değişse bile tutarlı (TOCTOU yok).
+        fd = fs.openSync(file, 'r');
+        const stat = fs.fstatSync(fd);
         if (stat.mtimeMs === rulesMtime) return;
-        rules = rulesLib.parseRules(fs.readFileSync(file, 'utf8'));
+        rules = rulesLib.parseRules(fs.readFileSync(fd, 'utf8'));
         rulesMtime = stat.mtimeMs;
         log(`kurallar yüklendi (sürüm ${rules.version}): ${rules.processNames.length} süreç, ${rules.fileHashes.length} hash, ${rules.windowTitlePatterns.length} pencere, ${rules.driverNames.length} sürücü`);
     } catch (err) {
@@ -92,6 +95,8 @@ function reloadRules() {
         } else {
             log(`kural dosyası okunamadı, önceki liste korunuyor: ${err.message}`);
         }
+    } finally {
+        if (fd !== undefined) fs.closeSync(fd);
     }
 }
 
