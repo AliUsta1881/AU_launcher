@@ -1,0 +1,12 @@
+{
+  "name": "au-launcher-resource-tests",
+  "private": true,
+  "description": "AU_launcher FXServer resource'unun Node testleri (resource'un kendisi bağımlılık kullanmaz)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.9"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

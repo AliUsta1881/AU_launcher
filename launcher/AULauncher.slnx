@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AULauncher.App/AULauncher.App.csproj" />
+    <Project Path="src/AULauncher.Core/AULauncher.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AULauncher.Tests/AULauncher.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # cooldown: yeni yayımlanan sürümler 7 gün beklenir (ele geçirilmiş paket riskine karşı).
+  - package-ecosystem: nuget
+    directory: /launcher
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+  - package-ecosystem: npm
+    directory: /bot
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

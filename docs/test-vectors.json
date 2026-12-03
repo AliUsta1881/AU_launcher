@@ -1,0 +1,12 @@
+{
+  "signature": {
+    "keyBase64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "path": "/session/heartbeat",
+    "sessionId": "AAAAAAAAAAAAAAAAAAAAAA",
+    "seq": 7,
+    "ts": 1764806400,
+    "payload": "{\"rulesVersion\":\"abc\",\"fivemRunning\":true}",
+    "canonical": "AU1\n/session/heartbeat\nAAAAAAAAAAAAAAAAAAAAAA\n7\n1764806400\ne6709d1446e7426c023723cc07abf1ad34c5b4f10d5833ef32e8ae3754ab1e0b",
+    "sig": "33bd624f294a014ab4e4633951bed4ffba50f4728b4c5c5b707dcfc5f40ee7e1"
+  }
+}

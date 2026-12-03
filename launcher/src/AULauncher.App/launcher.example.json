@@ -1,0 +1,8 @@
+{
+  "serverName": "Sunucu Adı",
+  "apiBaseUrl": "https://ornek-abc123.users.cfx.re/AU_launcher/",
+  "discordClientId": "000000000000000000",
+  "redirectPorts": [47801, 47802, 47803],
+  "discordInviteUrl": "https://discord.gg/ornek",
+  "releasesUrl": "https://github.com/OWNER/AU_launcher/releases"
+}

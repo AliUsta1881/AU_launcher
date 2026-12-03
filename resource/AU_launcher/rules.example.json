@@ -1,0 +1,7 @@
+{
+  "_aciklama": "ÖRNEK. Gerçek liste <au_launcher_data_dir>/rules.json içinde durur ve repoya girmez. Buradaki girdiler zararsız test değerleridir.",
+  "processNames": ["au-test-cheat.exe"],
+  "fileHashes": ["0000000000000000000000000000000000000000000000000000000000000000"],
+  "windowTitlePatterns": ["^AU TEST MENU\\b"],
+  "driverNames": ["au-test-driver.sys"]
+}

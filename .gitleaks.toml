@@ -1,0 +1,11 @@
+# Varsayılan gitleaks kuralları + yalnız bilinen sahte test değerleri için dar allowlist.
+# Klasör/dosya bazlı muafiyet YOK: gerçek bir sır testlerde bile yakalanır.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Test fixture'ları: sahte Discord kimlikleri ve docs/test-vectors.json'daki 0..31 bayt anahtarı"
+regexes = [
+  '''^[12]23456789012345678$''',
+  '''^AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=$''',
+]

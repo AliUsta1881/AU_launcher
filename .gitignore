@@ -1,0 +1,36 @@
+# --- Gizli / sunucuya özel dosyalar (ASLA commit etme) ---
+.env
+.env.*
+!.env.example
+launcher.json
+rules.json
+!**/rules.example.json
+*.pfx
+*.p12
+*.key
+*.pem
+secrets/
+
+# --- .NET ---
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+publish/
+
+# --- Node ---
+node_modules/
+dist/
+coverage/
+*.log
+
+# --- Araç çıktıları ---
+.semgrep/
+gitleaks-report*.json
+semgrep-report*.json
+
+# --- İşletim sistemi ---
+Thumbs.db
+.DS_Store
