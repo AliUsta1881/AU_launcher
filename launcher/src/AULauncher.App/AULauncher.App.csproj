@@ -12,6 +12,7 @@
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <DebugType>embedded</DebugType>
     <!-- CA1707: exe adı bilerek AU_launcher. -->
     <NoWarn>$(NoWarn);CA1707</NoWarn>
@@ -24,6 +25,8 @@
   <ItemGroup>
     <EmbeddedResource Include="..\..\..\docs\KVKK_AYDINLATMA.md" Link="Resources\KVKK_AYDINLATMA.md" LogicalName="AULauncher.Kvkk" />
     <None Include="launcher.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- Sunucuya özel ayar (repoya girmez, .gitignore): varsa exe'ye gömülür, oyuncu tek exe indirir. -->
+    <EmbeddedResource Include="launcher.json" LogicalName="AULauncher.Config" Condition="Exists('launcher.json')" />
   </ItemGroup>
 
 </Project>

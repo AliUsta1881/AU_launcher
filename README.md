@@ -76,12 +76,16 @@ Discord'da bir kanalda `/itiraz-panel` çalıştırarak paneli gönder.
 
 ### 5. Launcher
 
+`launcher/src/AULauncher.App/launcher.example.json` dosyasını aynı klasöre `launcher.json` olarak kopyala ve
+doldur (bu dosya `.gitignore`'da, repoya girmez). Sonra:
+
 ```powershell
 cd launcher
 dotnet publish src/AULauncher.App -c Release -o publish
 ```
 
-`publish/launcher.example.json` dosyasını `launcher.json` olarak kopyala ve doldur, `AU_launcher.exe` ile birlikte dağıt.
+`launcher.json` derlemede exe'ye gömülür; oyunculara yalnız `publish/AU_launcher.exe` dağıtılır. Exe'nin yanına
+ayrıca `launcher.json` konursa gömülü ayarın yerine o kullanılır.
 İmzasız exe'lerde Windows SmartScreen uyarı verir; kod imzalama sertifikası önerilir.
 
 ## Test

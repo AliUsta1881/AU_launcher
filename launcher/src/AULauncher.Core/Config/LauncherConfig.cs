@@ -4,7 +4,10 @@ using AULauncher.Core.Protocol;
 
 namespace AULauncher.Core.Config;
 
-/// <summary>exe yanındaki launcher.json. Gizli bilgi içermez (client secret sunucuda).</summary>
+/// <summary>
+/// Launcher ayarları. Öncelik: exe yanındaki launcher.json, yoksa derlemede exe'ye gömülen ayar.
+/// Gizli bilgi içermez (client secret sunucuda).
+/// </summary>
 public sealed record LauncherConfig
 {
     public string ServerName { get; init; } = "Sunucu";
@@ -17,21 +20,35 @@ public sealed record LauncherConfig
     public const string FileName = "launcher.json";
     private const long MaxFileBytes = 64 * 1024;
 
-    public static LauncherConfig Load(string directory)
+    /// <param name="directory">exe klasörü; buradaki launcher.json gömülü ayarın önüne geçer.</param>
+    /// <param name="embeddedJson">Derlemede exe'ye gömülen ayar metni; yoksa null.</param>
+    public static LauncherConfig Load(string directory, string? embeddedJson = null)
     {
         var path = Path.Combine(directory, FileName);
         var info = new FileInfo(path);
-        if (!info.Exists) throw new InvalidOperationException($"{FileName} bulunamadı. launcher.example.json dosyasını kopyalayıp doldur.");
-        if (info.Length > MaxFileBytes) throw new InvalidOperationException($"{FileName} çok büyük.");
+        if (info.Exists)
+        {
+            if (info.Length > MaxFileBytes) throw new InvalidOperationException($"{FileName} çok büyük.");
+            return Parse(File.ReadAllText(path), FileName);
+        }
+        if (embeddedJson is not null) return Parse(embeddedJson, "Gömülü ayar");
+        throw new InvalidOperationException(
+            "Bu launcher sürümünde sunucu ayarı yok. Sunucunun resmi indirme bağlantısındaki sürümü kullan " +
+            $"ya da exe'nin yanına {FileName} koy (örnek: launcher.example.json).");
+    }
+
+    private static LauncherConfig Parse(string json, string source)
+    {
+        if (json.Length > MaxFileBytes) throw new InvalidOperationException($"{source} çok büyük.");
         LauncherConfig config;
         try
         {
-            config = JsonSerializer.Deserialize<LauncherConfig>(File.ReadAllText(path), Json.Options)
-                ?? throw new InvalidOperationException($"{FileName} boş.");
+            config = JsonSerializer.Deserialize<LauncherConfig>(json, Json.Options)
+                ?? throw new InvalidOperationException($"{source} boş.");
         }
         catch (JsonException ex)
         {
-            throw new InvalidOperationException($"{FileName} okunamadı: {ex.Message}", ex);
+            throw new InvalidOperationException($"{source} okunamadı: {ex.Message}", ex);
         }
         config.Validate();
         return config;

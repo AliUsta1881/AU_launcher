@@ -41,7 +41,7 @@ public partial class MainWindow : Window
     {
         try
         {
-            _config = LauncherConfig.Load(AppContext.BaseDirectory);
+            _config = LauncherConfig.Load(AppContext.BaseDirectory, ReadEmbeddedConfig());
             _api = new ApiClient(_config.ApiBaseUrl);
         }
         catch (Exception ex) when (ex is InvalidOperationException or ArgumentException or IOException or UnauthorizedAccessException)
@@ -55,6 +55,15 @@ public partial class MainWindow : Window
         ConsentText.Text = ReadConsentText();
         if (_consent.HasConsent(LauncherInfo.ConsentVersion)) ShowLogin();
         else ShowConsent();
+    }
+
+    /// <summary>Derlemede src/AULauncher.App/launcher.json varsa exe'ye gömülür (bkz. csproj); yoksa null.</summary>
+    private static string? ReadEmbeddedConfig()
+    {
+        using var stream = typeof(MainWindow).Assembly.GetManifestResourceStream("AULauncher.Config");
+        if (stream is null) return null;
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
     }
 
     private static string ReadConsentText()

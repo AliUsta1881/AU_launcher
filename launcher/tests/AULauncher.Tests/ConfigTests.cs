@@ -97,6 +97,37 @@ public class LauncherConfigTests
         var ex = Assert.Throws<InvalidOperationException>(() => LauncherConfig.Load(TestData.TempDir()));
         Assert.Contains("launcher.example.json", ex.Message, StringComparison.Ordinal);
     }
+
+    private const string EmbeddedJson = """{"serverName":"Gomulu","apiBaseUrl":"https://g.users.cfx.re/AU_launcher/","discordClientId":"223456789012345678"}""";
+
+    [Fact]
+    public void Load_NoFileWithEmbedded_UsesEmbedded()
+    {
+        var c = LauncherConfig.Load(TestData.TempDir(), EmbeddedJson);
+
+        Assert.Equal("Gomulu", c.ServerName);
+    }
+
+    [Fact]
+    public void Load_FileAndEmbedded_FileWins()
+    {
+        var dir = Write("""{"serverName":"Dosya","apiBaseUrl":"https://a.users.cfx.re/AU_launcher/","discordClientId":"123456789012345678"}""");
+
+        var c = LauncherConfig.Load(dir, EmbeddedJson);
+
+        Assert.Equal("Dosya", c.ServerName);
+    }
+
+    [Theory]
+    [InlineData("{bozuk")]
+    [InlineData("""{"apiBaseUrl":"http://evil.example/","discordClientId":"123456789012345678"}""")]
+    [InlineData("null")]
+    public void Load_InvalidEmbedded_Throws(string json) =>
+        Assert.ThrowsAny<Exception>(() => LauncherConfig.Load(TestData.TempDir(), json));
+
+    [Fact]
+    public void Load_OversizedEmbedded_Throws() =>
+        Assert.Throws<InvalidOperationException>(() => LauncherConfig.Load(TestData.TempDir(), new string(' ', 70 * 1024)));
 }
 
 public class HardwareIdTests
