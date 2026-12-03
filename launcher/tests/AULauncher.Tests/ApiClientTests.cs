@@ -55,7 +55,7 @@ public class ApiClientTests
             Assert.True(seq > lastSeq);
             lastSeq = seq;
         }
-        using var first = JsonDocument.Parse(JsonDocument.Parse(handler.Requests[0].Body).RootElement.GetProperty("payload").GetString()!);
+        using var first = JsonDocument.Parse(JsonElement.Parse(handler.Requests[0].Body).GetProperty("payload").GetString()!);
         Assert.Equal("v1", first.RootElement.GetProperty("rulesVersion").GetString());
         Assert.True(first.RootElement.GetProperty("fivemRunning").GetBoolean());
     }
@@ -69,7 +69,7 @@ public class ApiClientTests
 
         await Task.WhenAll(Enumerable.Range(0, 20).Select(_ => api.SendSignedAsync(session, "/session/heartbeat", new HeartbeatPayload("v", true), CancellationToken.None)));
 
-        var seqs = handler.Requests.Select(r => JsonDocument.Parse(r.Body).RootElement.GetProperty("seq").GetInt64()).ToList();
+        var seqs = handler.Requests.Select(r => JsonElement.Parse(r.Body).GetProperty("seq").GetInt64()).ToList();
         Assert.Equal(seqs.OrderBy(s => s), seqs);
     }
 

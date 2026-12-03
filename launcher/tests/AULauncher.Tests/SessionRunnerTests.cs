@@ -81,7 +81,7 @@ public class SessionRunnerTests
         Assert.Equal(1, game.Kills);
         var (request, body) = Assert.Single(handler.Requests);
         Assert.EndsWith("/session/detect", request.RequestUri!.AbsolutePath, StringComparison.Ordinal);
-        using var payload = JsonDocument.Parse(JsonDocument.Parse(body).RootElement.GetProperty("payload").GetString()!);
+        using var payload = JsonDocument.Parse(JsonElement.Parse(body).GetProperty("payload").GetString()!);
         var finding = payload.RootElement.GetProperty("findings")[0];
         Assert.Equal("process", finding.GetProperty("kind").GetString());
         Assert.Equal("p:0", finding.GetProperty("ruleId").GetString());
