@@ -16,7 +16,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "discord.js": "^14.28.1",
+    "discord.js": "^14.29.0",
     "mysql2": "^3.26.1"
   },
   "devDependencies": {
